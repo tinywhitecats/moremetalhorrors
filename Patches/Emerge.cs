@@ -220,7 +220,7 @@ namespace moremetalhorrors
     {
         static bool Prefix(ref Hediff_MetalhorrorImplant __instance)
         {
-            if (Find.Anomaly.LevelDef.anomalyThreatTier < 1)
+            if (Find.Anomaly.LevelDef?.anomalyThreatTier < 1 && !Find.Anomaly.AmbientHorrorMode) //ambient horror keeps monolith level at 0, surprisingly
             {
                 __instance.pawn.health.RemoveHediff(__instance);
                 return false;
